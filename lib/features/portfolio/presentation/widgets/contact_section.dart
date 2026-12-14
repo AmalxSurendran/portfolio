@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../domain/entities/portfolio.dart';
 import '../../../../shared/theme/app_colors.dart';
@@ -59,8 +60,17 @@ class ContactSection extends StatelessWidget {
                 for (final s in portfolio.socials)
                   HoverScale(
                     scale: 1.06,
-                    child: OutlinedButton(
+                    child: OutlinedButton.icon(
                       onPressed: () => openUrl(s.url),
+                      icon: SvgPicture.asset(
+                        s.icon,
+                        width: 18,
+                        height: 18,
+                        colorFilter: const ColorFilter.mode(
+                          AppColors.text,
+                          BlendMode.srcIn,
+                        ),
+                      ),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.text,
                         side: const BorderSide(color: AppColors.border),
@@ -69,7 +79,7 @@ class ContactSection extends StatelessWidget {
                           vertical: 16,
                         ),
                       ),
-                      child: Text(s.label),
+                      label: Text(s.label),
                     ),
                   ),
               ],

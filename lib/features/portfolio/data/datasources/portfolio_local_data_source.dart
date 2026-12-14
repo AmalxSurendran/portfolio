@@ -89,8 +89,8 @@ class PortfolioLocalDataSource {
       ),
       Project(
         title: 'Fintech SDKs: eKYC & Re-KYC',
-        description: 'Custom Flutter SDKs for eKYC onboarding and Re-KYC verification: secure, reusable modules built on clean architecture.',
-        tags: ['Flutter', 'SDK', 'eKYC', 'Re-KYC', 'Clean Architecture'],
+        description: 'Custom Flutter SDKs for eKYC onboarding and Re-KYC verification, running on web, iOS and Android from a single codebase: secure, reusable modules built on clean architecture.',
+        tags: ['Flutter', 'SDK', 'Web', 'iOS', 'Android', 'eKYC', 'Re-KYC'],
       ),
       Project(
         title: 'Global Health Opinion',
@@ -107,10 +107,12 @@ class PortfolioLocalDataSource {
       SocialLink(
         'github.com/AmalxSurendran',
         'https://github.com/AmalxSurendran',
+        icon: 'assets/icons/github.svg',
       ),
       SocialLink(
         'linkedin.com/in/amalxsurendran',
         'https://www.linkedin.com/in/amalxsurendran',
+        icon: 'assets/icons/linkedin.svg',
       ),
     ],
   );

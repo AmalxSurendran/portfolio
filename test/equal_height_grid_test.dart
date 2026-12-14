@@ -20,7 +20,7 @@ void main() {
       await tester.pump(const Duration(seconds: 2));
 
       final grids = find.byType(EqualHeightGrid, skipOffstage: false);
-      expect(grids, findsNWidgets(2)); // Skills and Education
+      expect(grids, findsNWidgets(3)); // Skills, Education and Projects
 
       for (final grid in grids.evaluate()) {
         final cards = find.descendant(
