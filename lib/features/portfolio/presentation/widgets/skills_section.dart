@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../domain/entities/portfolio.dart';
 import '../../../../shared/theme/app_colors.dart';
 import '../../../../shared/widgets/animations.dart';
+import '../../../../shared/widgets/equal_height_grid.dart';
 import 'portfolio_card.dart';
 import 'section_shell.dart';
 import 'skill_tag.dart';
@@ -25,9 +26,8 @@ class SkillsSection extends StatelessWidget {
         builder: (context, c) {
           final cols = c.maxWidth >= 800 ? 3 : (c.maxWidth >= 520 ? 2 : 1);
           final cardWidth = (c.maxWidth - (cols - 1) * 20) / cols;
-          return Wrap(
-            spacing: 20,
-            runSpacing: 20,
+          return EqualHeightGrid(
+            columns: cols,
             children: [
               for (final (i, entry) in portfolio.skills.entries.indexed)
                 SizedBox(
