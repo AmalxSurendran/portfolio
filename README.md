@@ -1,6 +1,10 @@
 # portfolio
 
-Personal portfolio of **Amal Surendran**, Software Engineer | Flutter, built with Flutter for the web.
+Personal portfolio of **Amal Surendran**, Software Engineer | Flutter.
+
+**Live site:** https://amalxsurendran.github.io/portfolio/
+
+I build secure, scalable mobile and web apps with Flutter, currently in the fintech domain. This site showcases my experience, skills and projects, including the NxtTrade stock trading app and eKYC / Re-KYC SDKs, and is itself a Flutter web app built with clean architecture.
 
 ## Features
 
@@ -41,7 +45,7 @@ flutter run -d chrome
 flutter build web
 ```
 
-The output in `build/web/` can be hosted on GitHub Pages, Firebase Hosting or Netlify.
+Every push to `main` builds the site and deploys it to GitHub Pages via `.github/workflows/deploy.yml`.
 
 ## Credits
 
