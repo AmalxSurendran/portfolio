@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4FD1C5"/>
+      <stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="200" cy="170" rx="170" ry="130" fill="url(#g1)" opacity="0.1"/>
+
+  <!-- dashed flight path -->
+  <path d="M40 270 C90 250 70 190 130 190 C190 190 170 250 230 230 C270 216 260 150 290 120" fill="none" stroke="#8B949E" stroke-width="3" stroke-dasharray="8 10" stroke-linecap="round"/>
+
+  <!-- paper plane -->
+  <g transform="translate(290 70)">
+    <path d="M0 50 L90 0 L62 92 Z" fill="#E6EDF3"/>
+    <path d="M0 50 L90 0 L36 62 Z" fill="#C9D3DD"/>
+    <path d="M36 62 L42 92 L62 92 Z" fill="#8B949E"/>
+    <path d="M36 62 L90 0 L42 92 Z" fill="#AEB9C4"/>
+  </g>
+
+  <!-- envelope -->
+  <rect x="70" y="80" width="150" height="100" rx="10" fill="#262D36"/>
+  <path d="M74 86 L145 140 L216 86" fill="none" stroke="#4FD1C5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M74 176 L125 128" fill="none" stroke="#3A434E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M216 176 L165 128" fill="none" stroke="#3A434E" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="214" cy="84" r="16" fill="#6366F1"/>
+  <rect x="211" y="75" width="6" height="11" rx="3" fill="#E6EDF3"/>
+  <circle cx="214" cy="92" r="3" fill="#E6EDF3"/>
+
+  <!-- chat bubble -->
+  <path d="M250 200 h90 a12 12 0 0 1 12 12 v40 a12 12 0 0 1 -12 12 h-60 l-18 16 v-16 h-12 a12 12 0 0 1 -12 -12 v-40 a12 12 0 0 1 12 -12 Z" fill="url(#g1)"/>
+  <circle cx="275" cy="232" r="6" fill="#0E1116"/>
+  <circle cx="295" cy="232" r="6" fill="#0E1116"/>
+  <circle cx="315" cy="232" r="6" fill="#0E1116"/>
+
+  <circle cx="60" cy="60" r="6" fill="#FFD166"/>
+  <circle cx="360" cy="40" r="4" fill="#4FD1C5"/>
+  <path d="M120 250 L124 260 L134 264 L124 268 L120 278 L116 268 L106 264 L116 260 Z" fill="#FFD166"/>
+</svg>

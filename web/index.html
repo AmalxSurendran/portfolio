@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+    This placeholder is replaced by the `--base-href` argument of `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Amal Surendran — Flutter developer portfolio.">
+  <meta name="theme-color" content="#0E1116">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Portfolio">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png"/>
+
+  <title>Amal Surendran — Portfolio</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #0E1116; }
+
+    /* ---------- Custom loader ---------- */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(19, 185, 253, 0.12), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(2, 86, 155, 0.18), transparent 45%),
+        #0E1116;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+    }
+    #loader.done {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    /* Animated mascot: original round cartoon bird with headset and laptop.
+       Big motions (hop, squash, shadow, floaters) run on HTML layers so the
+       compositor keeps them smooth even while Flutter is busy loading. */
+    .stage {
+      position: relative;
+      width: min(240px, 58vw);
+      aspect-ratio: 1;
+    }
+    .hop, .squash, .shadow, .f { will-change: transform, opacity; }
+    .hop {
+      position: absolute;
+      inset: 0;
+      animation: hop 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    .squash {
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 90%;
+      animation: squash 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    .mascot { display: block; width: 100%; height: 100%; overflow: visible; }
+    .shadow {
+      position: absolute;
+      left: 24%;
+      right: 24%;
+      bottom: 4%;
+      height: 6%;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent);
+      animation: shadow 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    /* Small in-SVG details: slow and gentle */
+    .eyes, .pupils, .curl, .wing { transform-box: fill-box; }
+    .eyes   { transform-origin: center; animation: blink 4.8s ease-in-out infinite; }
+    .pupils { animation: glance 6.4s ease-in-out infinite; }
+    .curl   { transform-origin: 20% 100%; animation: wiggle 1.6s ease-in-out infinite; }
+    .wing   { animation: tap 0.8s ease-in-out infinite alternate; }
+    .wing-l { transform-origin: 70% 20%; }
+    .wing-r { transform-origin: 30% 20%; animation-delay: -0.4s; }
+    .logo   { animation: glow 3.2s ease-in-out infinite; }
+    .mic    { animation: glow 1.6s ease-in-out infinite; }
+
+    .f {
+      position: absolute;
+      opacity: 0;
+      font: 700 14px ui-monospace, Menlo, monospace;
+      animation: rise 3.2s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+    }
+    .f1 { left: 74%; top: 14%; color: #13B9FD; }
+    .f2 { left: 8%;  top: 22%; color: #7FD8FF; animation-delay: 0.8s; }
+    .f3 { left: 88%; top: 62%; color: #FFD166; animation-delay: 1.6s; }
+    .f4 { left: 4%;  top: 66%; color: #FFD166; animation-delay: 2.4s; }
+
+    @keyframes hop    { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -6%, 0); } }
+    @keyframes squash { 0%, 100% { transform: scale(1.025, 0.975); } 50% { transform: scale(0.985, 1.02); } }
+    @keyframes shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.8); opacity: 0.55; } }
+    @keyframes blink  { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+    @keyframes glance { 0%, 25%, 100% { transform: translate(0, 0); } 35%, 50% { transform: translate(-3px, 0); } 62%, 78% { transform: translate(3px, -1px); } }
+    @keyframes wiggle { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+    @keyframes tap    { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(2px) rotate(-4deg); } }
+    @keyframes glow   { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+    @keyframes rise   {
+      0%   { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.85); }
+      25%  { opacity: 1; }
+      100% { opacity: 0; transform: translate3d(0, -36px, 0) scale(1.05); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #loader * { animation: none !important; }
+      #loader .f { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="loader" role="status" aria-label="Loading">
+    <div class="stage">
+      <span class="f f1">&lt;/&gt;</span>
+      <span class="f f2">{ }</span>
+      <span class="f f3">♪</span>
+      <span class="f f4">♫</span>
+      <div class="shadow"></div>
+      <div class="hop"><div class="squash">
+    <svg class="mascot" viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <radialGradient id="body" cx="0.38" cy="0.32" r="0.75">
+          <stop offset="0" stop-color="#5FD3FF"/>
+          <stop offset="0.55" stop-color="#13B9FD"/>
+          <stop offset="1" stop-color="#0175C2"/>
+        </radialGradient>
+        <linearGradient id="wingg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0A8BE0"/>
+          <stop offset="1" stop-color="#02569B"/>
+        </linearGradient>
+      </defs>
+
+      <g class="bird">
+        <!-- feet -->
+        <ellipse cx="84" cy="180" rx="9" ry="5" fill="#FFA726"/>
+        <ellipse cx="116" cy="180" rx="9" ry="5" fill="#FFA726"/>
+
+        <!-- curly feather -->
+        <path class="curl" d="M100 52 C98 34 120 28 122 42 C123 50 112 52 110 45" fill="none" stroke="#02569B" stroke-width="7" stroke-linecap="round"/>
+
+        <!-- round body -->
+        <circle cx="100" cy="110" r="64" fill="url(#body)"/>
+        <ellipse cx="100" cy="138" rx="40" ry="32" fill="#C6EEFF"/>
+        <ellipse cx="76" cy="70" rx="14" ry="8" transform="rotate(-30 76 70)" fill="#FFFFFF" opacity="0.35"/>
+
+        <!-- headset band + cups -->
+        <path d="M44 96 C44 46 156 46 156 96" fill="none" stroke="#0B1220" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="42" cy="96" r="12" fill="#02569B"/>
+        <circle cx="42" cy="96" r="6" fill="#0B1220"/>
+        <circle cx="158" cy="96" r="12" fill="#02569B"/>
+        <circle cx="158" cy="96" r="6" fill="#0B1220"/>
+        <path d="M46 106 C50 122 62 126 76 122" fill="none" stroke="#0B1220" stroke-width="4" stroke-linecap="round"/>
+        <circle class="mic" cx="79" cy="121" r="4.5" fill="#FFD166"/>
+
+        <!-- eyes -->
+        <g class="eyes">
+          <ellipse cx="78" cy="94" rx="15" ry="17" fill="#FFFFFF"/>
+          <ellipse cx="122" cy="94" rx="15" ry="17" fill="#FFFFFF"/>
+          <g class="pupils">
+            <circle cx="80" cy="97" r="10" fill="#0B1220"/>
+            <circle cx="120" cy="97" r="10" fill="#0B1220"/>
+            <circle cx="76" cy="92" r="4" fill="#FFFFFF"/>
+            <circle cx="116" cy="92" r="4" fill="#FFFFFF"/>
+            <circle cx="84" cy="101" r="1.8" fill="#FFFFFF"/>
+            <circle cx="124" cy="101" r="1.8" fill="#FFFFFF"/>
+          </g>
+        </g>
+
+        <!-- cheeks -->
+        <ellipse cx="62" cy="116" rx="8" ry="5" fill="#FF8FAB" opacity="0.6"/>
+        <ellipse cx="138" cy="116" rx="8" ry="5" fill="#FF8FAB" opacity="0.6"/>
+
+        <!-- beak -->
+        <path d="M91 112 Q100 107 109 112 Q104 122 100 123 Q96 122 91 112 Z" fill="#FFA726"/>
+        <path d="M93 113 Q100 110 107 113" fill="none" stroke="#F57C00" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- laptop (lid back facing us) -->
+        <rect x="62" y="134" width="76" height="42" rx="9" fill="#2E3640"/>
+        <rect x="62" y="134" width="76" height="42" rx="9" fill="none" stroke="#3E4955" stroke-width="2"/>
+        <g class="logo" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M93 148 L87 155 L93 162" stroke="#13B9FD"/>
+          <path d="M102.5 145 L97.5 165" stroke="#E6EDF3"/>
+          <path d="M107 148 L113 155 L107 162" stroke="#13B9FD"/>
+        </g>
+        <rect x="54" y="174" width="92" height="7" rx="3.5" fill="#4A5563"/>
+
+        <!-- stubby wings resting on the laptop -->
+        <ellipse class="wing wing-l" cx="56" cy="146" rx="13" ry="20" transform="rotate(35 56 146)" fill="url(#wingg)"/>
+        <ellipse class="wing wing-r" cx="144" cy="146" rx="13" ry="20" transform="rotate(-35 144 146)" fill="url(#wingg)"/>
+      </g>
+    </svg>
+      </div></div>
+    </div>
+  </div>
+
+  <script>
+    // Hide the loader once Flutter has painted its first frame,
+    // keeping it up for a short minimum so it never just flickers.
+    (function () {
+      var start = Date.now();
+      var MIN_MS = 1200;
+      window.addEventListener('flutter-first-frame', function () {
+        var wait = Math.max(0, MIN_MS - (Date.now() - start));
+        setTimeout(function () {
+          var loader = document.getElementById('loader');
+          if (!loader) return;
+          loader.classList.add('done');
+          setTimeout(function () { loader.remove(); }, 700);
+        }, wait);
+      });
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
