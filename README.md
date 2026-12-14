@@ -45,7 +45,12 @@ flutter run -d chrome
 flutter build web
 ```
 
-Every push to `main` builds the site and deploys it to GitHub Pages via `.github/workflows/deploy.yml`.
+## CI/CD
+
+- **CI** (`.github/workflows/ci.yml`): on every pull request and every push to other branches, checks formatting, runs `flutter analyze` and the tests, and builds the web app.
+- **CD** (`.github/workflows/deploy.yml`): on every push to `main`, runs the same checks and, if they pass, builds the site and publishes it to GitHub Pages.
+
+So any change pushed to `main` goes live at https://amalxsurendran.github.io/portfolio/ within a few minutes.
 
 ## Credits
 
