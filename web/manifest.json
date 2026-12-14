@@ -2,7 +2,7 @@
     "name": "Portfolio",
     "short_name": "Portfolio",
     "start_url": ".",
-    "display": "standalone",
+    "display": "browser",
     "background_color": "#0E1116",
     "theme_color": "#0E1116",
     "description": "Portfolio of Amal Surendran, Software Engineer specialising in Flutter.",

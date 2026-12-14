@@ -2,7 +2,7 @@ name: portfolio_app
 description: "Personal portfolio of Amal Surendran, Software Engineer (Flutter). A responsive, animated Flutter web app built with clean architecture."
 publish_to: 'none'
 
-version: 1.2.0+3
+version: 1.2.1+4
 
 environment:
   sdk: ^3.13.7
